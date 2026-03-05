@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMÉ Jewelry | Sempitile Collection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#3A2421',
+                            darker: '#2E1A18',
+                            reddish: '#5B2624',
+                            gold: '#D6B573',
+                            gold_light: '#EED9A3',
+                            cream: '#F3EFE6',
+                            text_gray: '#A89F9E'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animations & Effects */
+        html { scroll-behavior: smooth; }
+
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom { transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .img-zoom-container:hover .img-zoom { transform: scale(1.08); }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal-fade {
+            opacity: 0;
+            transition: all 1.5s ease-out;
+        }
+        
+        .reveal-mask { position: relative; overflow: hidden; }
+        .reveal-mask::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #3A2421; transform-origin: top;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); z-index: 10;
+        }
+        .reveal-mask.active::after { transform: scaleY(0); }
+        .reveal-mask img {
+            opacity: 0; transform: scale(1.1); transition: transform 1.5s ease, opacity 0.1s;
+        }
+        .reveal-mask.active img { opacity: 1; transform: scale(1); }
+
+        .active.reveal-up { opacity: 1; transform: translateY(0); }
+        .active.reveal-fade { opacity: 1; }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+
+        .link-underline { position: relative; }
+        .link-underline::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -2px; left: 50%; background-color: #D6B573;
+            transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .link-underline:hover::after { width: 100%; }
+
+        .scrolled-nav {
+            background-color: rgba(58, 36, 33, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(214, 181, 115, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hide Scrollbar for Horizontal Slider */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-brand-dark font-sans text-brand-cream antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-4 px-6 md:px-12 border-b border-brand-gold/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl md:text-3xl tracking-[0.2em] text-brand-gold font-medium">
+                LUMÉ <span class="text-xs uppercase tracking-widest font-sans ml-1 text-white opacity-80">Jewelry</span>
+            </a>
+            <a href="#" class="text-xs md:text-sm font-sans tracking-widest text-brand-gold uppercase hover:text-white transition-colors duration-300 link-underline">
+                New Collection
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (ใช้ภาพรวมสินค้าบนผ้ากำมะหยี่สีเทา) -->
+    <section class="relative w-full h-[60vh] md:h-[80vh] overflow-hidden">
+        <img src="640309373_1491296105752082_9195954539412313829_n_0.jpg" 
+             alt="Lume Jewelry Sempitile Collection" 
+             class="absolute inset-0 w-full h-full object-cover object-center img-zoom"
+             style="animation: heroZoom 20s linear infinite alternate;">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-brand-dark"></div>
+    </section>
+
+    <!-- Intro Text Section -->
+    <section class="py-24 px-6 relative bg-brand-dark flex flex-col items-center justify-center text-center">
+        <div class="reveal-up text-brand-gold text-2xl mb-6">
+            <i class="fa-regular fa-ring animate-float"></i>
+        </div>
+        <h1 class="reveal-up delay-100 font-serif text-3xl md:text-5xl lg:text-6xl text-brand-gold mb-6 tracking-wide font-light">
+            Sempitile — The Beauty That Never Fades
+        </h1>
+        <p class="reveal-up delay-200 font-serif text-lg md:text-2xl text-white/90 max-w-2xl leading-relaxed italic font-light">
+            Where light meets silver,<br>
+            and elegance becomes everlasting.<br>
+            Jewelry made to be worn today — and remembered forever.
+        </p>
+    </section>
+
+    <!-- Editorial Gallery Section -->
+    <section class="py-16 px-4 md:px-8 bg-brand-reddish relative border-y border-brand-gold/20">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 h-auto md:h-[600px]">
+                
+                <!-- Left Tall Image (ใช้ภาพ Collage แบบสวยๆ) -->
+                <div class="col-span-1 md:col-span-1 h-[400px] md:h-full relative reveal-mask img-zoom-container group">
+                    <img src="ภาพถ่ายหน้าจอ 2569-03-05 เวลา 11.05.59.png" alt="Jewelry Lifestyle" class="w-full h-full object-cover object-left img-zoom">
+                    <span class="absolute bottom-4 right-4 text-[10px] uppercase tracking-widest font-serif text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500">Sempitile</span>
+                </div>
+
+                <!-- Middle Column -->
+                <div class="col-span-1 md:col-span-2 flex flex-col gap-4 md:gap-6 h-[600px] md:h-full">
+                    <!-- Top Middle (ภาพจี้เพชร Close up) -->
+                    <div class="h-1/2 relative reveal-mask delay-100 img-zoom-container group">
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-05 เวลา 11.03.33.png" alt="Diamond Pendant Close up" class="w-full h-full object-cover img-zoom">
+                        <span class="absolute top-4 right-4 text-xs font-serif text-white/80 italic tracking-wider">Elegant</span>
+                    </div>
+                    <!-- Bottom Middle (ใช้ภาพ Collage อีกใบ) -->
+                    <div class="h-1/2 relative reveal-mask delay-200 img-zoom-container group">
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-05 เวลา 11.03.03.png" alt="Jewelry Details" class="w-full h-full object-cover object-center img-zoom">
+                        <span class="absolute top-4 right-4 text-xs font-serif text-brand-gold uppercase tracking-[0.3em]">QUALITY</span>
+                    </div>
+                </div>
+
+                <!-- Right Tall Image (ใช้ภาพรวมบนผ้ากำมะหยี่อีกมุมเพื่อความหรูหรา) -->
+                <div class="col-span-1 md:col-span-1 h-[400px] md:h-full relative reveal-mask delay-300 img-zoom-container group">
+                    <img src="ภาพถ่ายหน้าจอ 2569-03-05 เวลา 11.11.27.png"" alt="Silver Collection" class="w-full h-full object-cover object-right img-zoom">
+                    <span class="absolute top-4 right-4 text-xs font-serif text-white/80 italic tracking-wider">Design</span>
+                    
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-brand-reddish/90 to-transparent">
+                        <p class="font-serif text-white text-lg leading-snug">
+                            Pure lines. Subtle<br>brilliance.<br>Timeless by design.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-16 reveal-fade delay-400">
+                <p class="font-sans text-brand-gold_light text-sm tracking-[0.2em] uppercase font-light">
+                    Designed for the moments you never want to forget.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reverie Banner Section -->
+    <section class="py-20 px-6 bg-brand-dark flex flex-col items-center justify-center text-center">
+        <a href="#" class="reveal-up inline-block border border-brand-gold/50 text-brand-gold text-[10px] uppercase tracking-[0.2em] py-2 px-6 rounded-full hover:bg-brand-gold hover:text-brand-dark transition-all duration-500 mb-8">
+            Shop Now For 20% Off
+        </a>
+        <h2 class="reveal-up delay-100 font-serif text-4xl md:text-5xl text-brand-gold font-light">
+            Sempitile Reverie
+        </h2>
+    </section>
+
+    <!-- Cream Text Section -->
+    <section class="py-24 px-8 md:px-16 bg-brand-cream text-brand-dark">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="w-full md:w-1/2 reveal-up">
+                <h2 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-none text-brand-dark/90 tracking-tight">
+                    SEMPITILE<br>
+                    <span class="opacity-70">COLLECTION</span>
+                </h2>
+            </div>
+            <div class="w-full md:w-1/2 reveal-up delay-200">
+                <p class="font-serif text-xl md:text-2xl text-brand-dark/80 leading-relaxed">
+                    Every curve. Every setting. Every reflection. Meticulously crafted in sterling silver to hold its brilliance — forever.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Slider Section (ใช้ภาพสินค้าหน้าจอทั้งหมดที่คุณแคปมา) -->
+    <section class="py-24 px-6 md:px-12 bg-brand-dark border-t border-brand-darker">
+        <div class="max-w-7xl mx-auto">
+            
+            <div id="product-slider" class="flex overflow-x-auto gap-4 md:gap-6 pb-8 snap-x snap-mandatory hide-scrollbar cursor-grab active:cursor-grabbing">
+                
+                <!-- Product 1: Duet Band -->
+                <div class="reveal-up group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-02 เวลา 15.21.39_0.png" alt="Sempitile Duet Band" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Duet Band</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">2,790 THB</p>
+                    </div>
+                </div>
+
+                <!-- Product 2: Solis Ring -->
+                <div class="reveal-up delay-100 group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-02 เวลา 15.32.27_0.png" alt="Sempitile Solis Ring" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Solis Ring Band</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">3,090 THB</p>
+                    </div>
+                </div>
+
+                <!-- Product 3: V-Shape Ring -->
+                <div class="reveal-up delay-200 group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src=" ภาพถ่ายหน้าจอ_2569-03-02_เวลา_15.09.27_0-removebg-preview.png" alt="Sempitile Chevron Ring" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Chevron Ring Band</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">2,900 THB</p>
+                    </div>
+                </div>
+
+                <!-- Product 4: Halo Circle -->
+                <div class="reveal-up delay-300 group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-02 เวลา 15.26.53_0.png" alt="Sempitile Halo Circle Necklace" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Halo Circle Necklace</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">2,590 THB</p>
+                    </div>
+                </div>
+
+                <!-- Product 5: Azure Drop -->
+                <div class="reveal-up delay-400 group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-02 เวลา 15.27.41_0.png" alt="Sempitile Azure Drop Necklace" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Azure Drop Necklace</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">2,290 THB</p>
+                    </div>
+                </div>
+                
+                <!-- Product 6: Bar Necklace (เพิ่มให้ใหม่ตามภาพ) -->
+                <div class="reveal-up delay-400 group cursor-pointer flex-none w-[70vw] md:w-[40vw] lg:w-[280px] snap-start">
+                    <div class="bg-white aspect-square flex items-center justify-center p-6 overflow-hidden relative rounded-sm">
+                        <div class="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+                        <img src="ภาพถ่ายหน้าจอ 2569-03-02 เวลา 15.29.01_0.png" alt="Sempitile Bar Necklace" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-out pointer-events-none">
+                    </div>
+                    <div class="mt-4 text-left">
+                        <h3 class="font-serif text-brand-gold text-sm md:text-base leading-tight group-hover:text-white transition-colors duration-300">Sempitile Linear Bar Necklace</h3>
+                        <p class="font-sans text-[10px] text-brand-text_gray mt-1 tracking-wider">2,490 THB</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-brand-gold/10">
+        <div class="py-16 flex flex-col items-center justify-center text-center">
+            <h2 class="font-serif text-4xl md:text-5xl tracking-[0.2em] text-brand-cream mb-4 font-light">
+                LUMÉ Jewelry
+            </h2>
+            <p class="font-serif text-brand-gold/70 text-sm italic mb-8 tracking-widest">
+                Glories that shine, forever.
+            </p>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                    <i class="fa-brands fa-facebook-f text-sm"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                    <i class="fa-brands fa-line text-sm"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-white py-4 px-6 md:px-12 flex justify-between items-center text-brand-darker font-sans text-[10px] uppercase tracking-wider">
+            <a href="#" class="hover:text-brand-gold transition-colors">Privacy Policy</a>
+            <a href="#" class="hover:text-brand-gold transition-colors">Unsubscribe Here</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled-nav');
+                    navbar.classList.remove('py-4');
+                    navbar.classList.add('py-3');
+                } else {
+                    navbar.classList.remove('scrolled-nav');
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-3');
+                }
+            });
+
+            // Scroll Reveal Animation
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-fade, .reveal-mask');
+            revealElements.forEach(el => observer.observe(el));
+
+            // Product Drag to Scroll Logic
+            const slider = document.getElementById('product-slider');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            if (slider) {
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    slider.style.cursor = 'grabbing';
+                    slider.classList.remove('snap-x', 'snap-mandatory'); 
+                    startX = e.pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                });
+
+                slider.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    slider.style.cursor = 'grab';
+                    slider.classList.add('snap-x', 'snap-mandatory');
+                });
+
+                slider.addEventListener('mouseup', () => {
+                    isDown = false;
+                    slider.style.cursor = 'grab';
+                    slider.classList.add('snap-x', 'snap-mandatory');
+                });
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - slider.offsetLeft;
+                    const walk = (x - startX) * 2; 
+                    slider.scrollLeft = scrollLeft - walk;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
